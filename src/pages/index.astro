@@ -1,0 +1,140 @@
+---
+import '@fontsource-variable/onest/index.css';
+import '@fontsource-variable/martian-mono/index.css';
+import '../styles.css';
+import cv from '../data/cv.json';
+import { FILES } from '../data/files';
+import SuiteGrid from '../components/SuiteGrid.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const title = `${cv.name}, ${cv.role}`;
+const abs = (p: string) => new URL(base + p, Astro.site).href;
+const person = {
+  '@context': 'https://schema.org', '@type': 'Person', name: cv.name, jobTitle: cv.role,
+  email: `mailto:${cv.email}`, sameAs: [cv.linkedin], url: abs(''),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={cv.summary} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href={abs('')} />
+    <link rel="icon" type="image/svg+xml" href={base + 'favicon.svg'} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={cv.summary} />
+    <meta property="og:url" content={abs('')} />
+    <meta property="og:image" content={abs('og.png')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <main id="main">
+      <header class="hero">
+        <div>
+          <h1>{cv.name}</h1>
+          <p class="role">{cv.role}, {cv.location}</p>
+          <p class="lead">{cv.summary}</p>
+          <p class="years">{cv.years}</p>
+          <div class="downloads">
+            <a class="btn primary" href={base + FILES.pdf} download>Download PDF</a>
+            <a class="btn" href={base + FILES.docx} download>Download DOCX</a>
+          </div>
+        </div>
+        <figure>
+          <SuiteGrid />
+          <figcaption>{cv.scale}</figcaption>
+        </figure>
+      </header>
+
+      <section aria-labelledby="checks">
+        <h2 id="checks">What I test, and where I’ve done it</h2>
+        <p class="note">Client code and reports are under NDA, so the evidence is described here, not shown.</p>
+        <div class="checks">
+          {cv.checks.map((c, i) => (
+            <details open={i === 0}>
+              <summary>
+                <svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4.5" /></svg>
+                <span class="check">{c.title}</span>
+                <span class="tools">{c.tools.join(', ')}</span>
+                <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+              </summary>
+              <ul>{c.evidence.map((e) => <li>{e}</li>)}</ul>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="experience">
+        <h2 id="experience">Experience</h2>
+        <ol class="jobs">
+          {cv.experience.map((j) => (
+            <li class="job">
+              <p class="dates">{j.start} – {j.end}</p>
+              <div>
+                <h3>{j.company}</h3>
+                {j.role && <p class="jobrole">{j.role}</p>}
+                {j.bullets.length > 0 && <ul>{j.bullets.map((b) => <li>{b}</li>)}</ul>}
+                {j.tools.length > 0 && <p class="tools">{j.tools.join(', ')}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="skills">
+        <h2 id="skills">Skills</h2>
+        <dl class="rows">
+          {cv.skills.map((s) => <div><dt>{s.group}</dt><dd>{s.items.join(', ')}</dd></div>)}
+        </dl>
+      </section>
+
+      <section aria-labelledby="education">
+        <h2 id="education">Education and languages</h2>
+        <dl class="rows">
+          <div><dt>{cv.education.dates}</dt><dd>{cv.education.degree}, {cv.education.school}</dd></div>
+          {cv.languages.map((l) => <div><dt>{l.name}</dt><dd>{l.level}</dd></div>)}
+        </dl>
+      </section>
+
+      <section class="run" aria-labelledby="run">
+        <h2 id="run">This page is tested too</h2>
+        <p>Every change runs through Playwright before it goes live. The tests check the downloads, links, accessibility and mobile layout, and that the page, PDF and DOCX all say the same thing.</p>
+        <p id="result" data-src={base + 'test-summary.json'} data-report={base + 'report/index.html'} hidden></p>
+      </section>
+
+      <footer>
+        <h2>Contact</h2>
+        <p class="contact"><a href={`mailto:${cv.email}`}>{cv.email}</a> <a href={cv.linkedin}>LinkedIn</a></p>
+        <div class="downloads">
+          <a class="btn" href={base + FILES.pdf} download>Download PDF</a>
+          <a class="btn" href={base + FILES.docx} download>Download DOCX</a>
+        </div>
+      </footer>
+    </main>
+    <script>
+      // Shows the real result of the last test run. Stays hidden if there isn't one.
+      const el = document.querySelector<HTMLElement>('#result');
+      if (el) {
+        fetch(el.dataset.src!)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((s) => {
+            if (!s) return;
+            const date = new Date(s.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+            el.textContent = `${s.passed} of ${s.total} tests passed on ${date}. `;
+            const a = document.createElement('a');
+            a.href = el.dataset.report!;
+            a.textContent = 'View the test report';
+            el.append(a);
+            el.hidden = false;
+          })
+          .catch(() => {});
+      }
+    </script>
+  </body>
+</html>

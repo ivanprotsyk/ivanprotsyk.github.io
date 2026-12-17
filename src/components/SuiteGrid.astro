@@ -1,0 +1,20 @@
+---
+// Illustrates a typical suite: 600 squares, 30 (5%) outlined to show a 95% pass rate.
+const COLS = 40, ROWS = 15, STEP = 12, SIZE = 9;
+const missed = new Set<number>();
+let seed = 41;
+while (missed.size < 30) {
+  seed = (seed * 1103515245 + 12345) % 2147483648;
+  missed.add(Math.floor((seed / 2147483648) * COLS * ROWS));
+}
+let pass = '', miss = '';
+for (let i = 0; i < COLS * ROWS; i++) {
+  const x = (i % COLS) * STEP, y = Math.floor(i / COLS) * STEP;
+  if (missed.has(i)) miss += `M${x + 0.75} ${y + 0.75}h${SIZE - 1.5}v${SIZE - 1.5}h-${SIZE - 1.5}z`;
+  else pass += `M${x} ${y}h${SIZE}v${SIZE}h-${SIZE}z`;
+}
+---
+<svg class="grid" viewBox={`0 0 ${COLS * STEP - 3} ${ROWS * STEP - 3}`} role="img"
+  aria-label="Illustration of a typical suite: 600 squares, 570 of them filled to show a 95% pass rate.">
+  <path class="pass" d={pass} /><path class="miss" d={miss} />
+</svg>
