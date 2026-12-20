@@ -22,12 +22,10 @@ for (const format of ['PDF', 'DOCX']) {
   });
 }
 
-test('expands a check to show its evidence', async ({ page }) => {
-  const check = cv.checks[1];
-  const evidence = page.getByRole('listitem').filter({ hasText: check.evidence[0] });
-  await expect(evidence).toBeHidden();
-  await page.getByText(check.title, { exact: true }).click();
-  await expect(evidence).toBeVisible();
+test('keeps the numbers in key results, without repeating them', async ({ page }) => {
+  const results = page.getByRole('region', { name: 'Key results' });
+  for (const result of cv.results) await expect(results.getByText(result)).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Experience' })).not.toContainText(/2 days|120\+|600|95%/);
 });
 
 test('links to email and LinkedIn', async ({ page }) => {
@@ -43,7 +41,6 @@ test('has no horizontal scrolling', async ({ page }) => {
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`has no accessibility violations in ${colorScheme} mode`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
-    await page.locator('details').evaluateAll((all) => all.forEach((d) => d.setAttribute('open', '')));
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations).toEqual([]);
   });

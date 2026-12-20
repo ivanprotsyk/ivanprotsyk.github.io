@@ -39,34 +39,20 @@ const person = {
         <div>
           <h1>{cv.name}</h1>
           <p class="role">{cv.role}, {cv.location}</p>
-          <p class="lead">{cv.summary}</p>
           <p class="years">{cv.years}</p>
+          <p class="lead">{cv.summary}</p>
           <div class="downloads">
             <a class="btn primary" href={base + FILES.pdf} download>Download PDF</a>
             <a class="btn" href={base + FILES.docx} download>Download DOCX</a>
           </div>
         </div>
-        <figure>
-          <SuiteGrid />
-          <figcaption>{cv.scale}</figcaption>
-        </figure>
       </header>
 
-      <section aria-labelledby="checks">
-        <h2 id="checks">What I test, and where I’ve done it</h2>
-        <p class="note">Client code and reports are under NDA, so the evidence is described here, not shown.</p>
-        <div class="checks">
-          {cv.checks.map((c, i) => (
-            <details open={i === 0}>
-              <summary>
-                <svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4.5" /></svg>
-                <span class="check">{c.title}</span>
-                <span class="tools">{c.tools.join(', ')}</span>
-                <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
-              </summary>
-              <ul>{c.evidence.map((e) => <li>{e}</li>)}</ul>
-            </details>
-          ))}
+      <section aria-labelledby="results">
+        <h2 id="results">Key results</h2>
+        <div class="results">
+          <ul>{cv.results.map((r) => <li>{r}</li>)}</ul>
+          <SuiteGrid />
         </div>
       </section>
 
@@ -89,8 +75,13 @@ const person = {
 
       <section aria-labelledby="skills">
         <h2 id="skills">Skills</h2>
-        <dl class="rows">
-          {cv.skills.map((s) => <div><dt>{s.group}</dt><dd>{s.items.join(', ')}</dd></div>)}
+        <dl class="checks">
+          {cv.skills.map((s) => (
+            <div>
+              <dt><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4.5" /></svg>{s.group}</dt>
+              <dd class="tools">{s.items.join(', ')}</dd>
+            </div>
+          ))}
         </dl>
       </section>
 
@@ -104,7 +95,7 @@ const person = {
 
       <section class="run" aria-labelledby="run">
         <h2 id="run">This page is tested too</h2>
-        <p>Every change runs through Playwright before it goes live. The tests check the downloads, links, accessibility and mobile layout, and that the page, PDF and DOCX all say the same thing.</p>
+        <p>My client work is under NDA, so this page is my public example. Every change runs through Playwright before it goes live. The tests check the downloads, links, accessibility and mobile layout, and that the page, PDF and DOCX all say the same thing.</p>
         <p id="result" data-src={base + 'test-summary.json'} data-report={base + 'report/index.html'} hidden></p>
       </section>
 

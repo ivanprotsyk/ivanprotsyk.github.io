@@ -28,12 +28,12 @@ ul{padding-left:13pt;margin-top:2pt}li{margin-top:1.5pt}li::marker{color:#${GREE
 </style></head><body>
 <h1>${cv.name}</h1><p>${cv.role}</p>
 <p class="soft">${cv.location} | <a href="mailto:${cv.email}">${cv.email}</a> | <a href="${cv.linkedin}">${linkedinText}</a></p>
-<p class="summary">${esc(cv.summary)} ${cv.years}. ${esc(cv.scale)}</p>
-<h2>Highlights</h2>${list(cv.highlights)}
+<p class="summary">${esc(cv.summary)} ${cv.years}.</p>
+<h2>Key results</h2>${list(cv.results)}
 <h2>Experience</h2>${cv.experience.map((j) => `<div class="job"><h3>${esc(j.role ? `${j.role}, ${j.company}` : j.company)}<span>${j.start} – ${j.end}</span></h3>${list(j.bullets)}${j.tools.length ? `<p class="soft">Tools: ${j.tools.join(', ')}</p>` : ''}</div>`).join('')}
 <h2>Skills</h2>${cv.skills.map((s) => `<p><b>${s.group}:</b> ${s.items.join(', ')}</p>`).join('')}
-<h2>Education</h2><h3>${cv.education.degree}<span>${cv.education.dates}</span></h3><p>${cv.education.school}</p>
-<h2>Languages</h2>${cv.languages.map((l) => `<p><b>${l.name}:</b> ${l.level}</p>`).join('')}
+<h2>Education and languages</h2><h3>${cv.education.degree}, ${cv.education.school}<span>${cv.education.dates}</span></h3>
+<p>${cv.languages.map((l) => `<b>${l.name}:</b> ${l.level}`).join(' &nbsp; ')}</p>
 </body></html>`;
 
 const ogHtml = `<!doctype html><style>${fontCss}
@@ -80,8 +80,8 @@ const doc = new Document({
       new Paragraph({ heading: HeadingLevel.TITLE, children: [text(cv.name)] }),
       para([text(cv.role)]),
       para([text(`${cv.location} | `, { color: SOFT }), link(cv.email, `mailto:${cv.email}`), text(' | ', { color: SOFT }), link(linkedinText, cv.linkedin)], 140),
-      para([text(`${cv.summary} ${cv.years}. ${cv.scale}`)]),
-      h2('Highlights'), ...cv.highlights.map(bullet),
+      para([text(`${cv.summary} ${cv.years}.`)]),
+      h2('Key results'), ...cv.results.map(bullet),
       h2('Experience'),
       ...cv.experience.flatMap((j) => [
         h3(j.role ? `${j.role}, ${j.company}` : j.company, `${j.start} – ${j.end}`),
@@ -89,8 +89,8 @@ const doc = new Document({
         ...(j.tools.length ? [para([text(`Tools: ${j.tools.join(', ')}`, { color: SOFT })], 80)] : []),
       ]),
       h2('Skills'), ...cv.skills.map((s, i) => para([text(`${s.group}: `, { bold: true }), text(s.items.join(', '))], 40, i < cv.skills.length - 1)),
-      h2('Education'), h3(cv.education.degree, cv.education.dates), para([text(cv.education.school)]),
-      h2('Languages'), ...cv.languages.map((l) => para([text(`${l.name}: `, { bold: true }), text(l.level)])),
+      h2('Education and languages'), h3(`${cv.education.degree}, ${cv.education.school}`, cv.education.dates),
+      para(cv.languages.flatMap((l, i) => [text(`${i ? '   ' : ''}${l.name}: `, { bold: true }), text(l.level)])),
     ],
   }],
 });

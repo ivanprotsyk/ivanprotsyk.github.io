@@ -18,7 +18,7 @@ async function pdfText(data: Buffer) {
 }
 
 const facts = [
-  cv.name, cv.role, cv.email, cv.summary, cv.years, cv.scale, cv.education.school, cv.education.degree,
+  cv.name, cv.role, cv.email, cv.summary, cv.years, ...cv.results, cv.education.school, cv.education.degree,
   ...cv.experience.flatMap((j) => [j.company, `${j.start} – ${j.end}`, ...j.bullets, j.tools.join(', ')]),
   ...cv.skills.map((s) => s.items.join(', ')),
   ...cv.languages.map((l) => l.level),
@@ -38,6 +38,6 @@ for (const [name, read] of Object.entries(readers)) {
   });
 }
 
-test('PDF is at most two pages', async ({ request }) => {
-  expect((await pdfText(await (await request.get(FILES.pdf)).body())).pages).toBeLessThanOrEqual(2);
+test('PDF fits on one page', async ({ request }) => {
+  expect((await pdfText(await (await request.get(FILES.pdf)).body())).pages).toBe(1);
 });

@@ -6,57 +6,10 @@
   "linkedin": "https://www.linkedin.com/in/ivanprotsyk/",
   "summary": "I build and maintain test automation frameworks in TypeScript, from end-to-end and contract tests to the pipelines that run them.",
   "years": "10 years in QA, 8 in automation",
-  "scale": "I keep suites of up to 600 E2E tests fast and reliable, consistently reaching a 95%+ pass rate with minimal flakiness.",
-  "checks": [
-    {
-      "title": "End-to-end and UI automation",
-      "tools": ["Playwright", "Cypress", "Cucumber"],
-      "evidence": [
-        "Cut release testing from 2 days to a few hours by automating regression at Valtech.",
-        "Own the test automation framework for several retail platforms and an order entry system at Valtech.",
-        "Built reusable Playwright and Cypress utilities adopted across multiple test suites."
-      ]
-    },
-    {
-      "title": "Contract testing",
-      "tools": ["Pact"],
-      "evidence": ["Established contract testing to catch integration issues earlier in the development cycle."]
-    },
-    {
-      "title": "API testing",
-      "tools": ["Postman", "Bruno"],
-      "evidence": ["Worked on E2E and API automation for Inveniam.io, a blockchain-based private assets platform, and on API automation for Start.io's mobile advertising platform."]
-    },
-    {
-      "title": "Component and accessibility testing",
-      "tools": [],
-      "evidence": ["Use UI component and accessibility testing alongside E2E and contract tests on retail platforms at Valtech."]
-    },
-    {
-      "title": "CI/CD integration",
-      "tools": ["GitLab", "Azure DevOps", "TeamCity", "Jenkins"],
-      "evidence": [
-        "Integrated automated suites into delivery pipelines at Valtech, Dev.Pro and Start.io.",
-        "Improved pipeline reliability by optimising test execution and reducing flaky tests."
-      ]
-    },
-    {
-      "title": "AI-assisted QA",
-      "tools": ["Claude Code", "Microsoft Copilot"],
-      "evidence": ["Drive the adoption of AI across the QA work of my team at Valtech."]
-    },
-    {
-      "title": "Mentoring",
-      "tools": [],
-      "evidence": ["Mentored QA engineers and contributed to automation best practices."]
-    }
-  ],
-  "highlights": [
-    "Cut release testing from 2 days to a few hours by automating regression.",
-    "Built reusable Playwright and Cypress utilities adopted across multiple test suites.",
-    "Established contract testing to catch integration issues earlier in the development cycle.",
-    "Improved CI/CD reliability by optimising test execution and reducing flaky tests.",
-    "Mentored QA engineers and contributed to automation best practices."
+  "results": [
+    "Cut release testing at Valtech from 2 days to a few hours with a 120+ scenario suite.",
+    "Keep suites of up to 600 E2E tests fast and stable, at a consistent 95%+ pass rate.",
+    "Established contract testing and built reusable Playwright and Cypress utilities."
   ],
   "experience": [
     {
@@ -65,13 +18,9 @@
       "start": "02/2023",
       "end": "Present",
       "bullets": [
-        "Own the development and maintenance of the test automation framework for several retail platforms and an order entry system.",
-        "Implemented most of a regression suite of 120+ Gherkin scenarios and maintain it, cutting release testing from 2 days to a few hours, including execution, analysis and reporting.",
-        "Keep that suite within 40 minutes on the longest-running market in a multi-market pipeline, using 3 parallel workers and a single retry.",
-        "Automate with E2E, contract, UI component and accessibility testing, all integrated into the CI/CD pipeline.",
-        "Work with developers, DevOps engineers and other stakeholders to improve the framework, test coverage and development workflow.",
-        "Share knowledge of the regression suite with manual QA engineers.",
-        "Drive the adoption of AI across the team's QA work."
+        "Own the test automation framework for several retail platforms and an order entry system.",
+        "Automate E2E, contract, UI component and accessibility testing within the CI/CD pipeline.",
+        "Share knowledge with manual testers and drive AI adoption in the team's QA work."
       ],
       "tools": ["TypeScript", "JavaScript", "Playwright", "Cypress", "Cucumber", "Pact", "Postman", "AWS", "GitLab", "Azure DevOps", "Docker"]
     },
@@ -81,9 +30,8 @@
       "start": "12/2020",
       "end": "11/2022",
       "bullets": [
-        "Helped develop and maintain the E2E and API test automation framework for Inveniam.io, a blockchain-based private assets platform.",
-        "Built tools that extended the framework and its supporting infrastructure.",
-        "Integrated E2E regression suites into the CI/CD pipeline and supported regular releases with timely quality assessments."
+        "Helped build and maintain the E2E and API framework for Inveniam.io, a blockchain platform.",
+        "Built supporting tools and integrated E2E regression suites into the CI/CD pipeline."
       ],
       "tools": ["TypeScript", "Playwright", "Jest", "Mocha", "k6", "Postman", "AWS", "TeamCity", "PostgreSQL"]
     },
@@ -101,9 +49,7 @@
       "start": "08/2016",
       "end": "07/2018",
       "bullets": [
-        "Developed and maintained UI and API test automation for the company's mobile advertising platform.",
-        "Integrated automated tests into the CI/CD pipeline and ran cross-browser E2E tests on BrowserStack.",
-        "Worked with developers to improve test coverage and automation reliability."
+        "Developed and maintained UI and API test automation for the mobile advertising platform."
       ],
       "tools": ["JavaScript", "Protractor (Selenium)", "Mocha", "Postman", "Jenkins", "MongoDB", "BrowserStack"]
     },
@@ -113,23 +59,20 @@
       "start": "09/2014",
       "end": "08/2016",
       "bullets": [
-        "Tested custom web projects manually and with automation, including startup products, MVPs and Magento-based e-commerce platforms.",
-        "Planned test coverage and carried out exploratory, functional and regression testing."
+        "Tested startup products, MVPs and Magento-based shops, manually and with automation."
       ],
       "tools": []
     }
   ],
   "skills": [
-    { "group": "Languages", "items": ["TypeScript", "JavaScript", "Node.js"] },
-    { "group": "Test automation", "items": ["Playwright", "Cypress", "Cucumber", "Pact", "Jest", "Mocha", "k6", "Postman", "Bruno", "BrowserStack"] },
-    { "group": "Testing", "items": ["E2E", "API", "Contract", "UI component", "Accessibility", "Visual", "Regression", "Exploratory", "Test planning"] },
-    { "group": "Platforms and CI/CD", "items": ["GitLab", "Azure DevOps", "TeamCity", "Jenkins", "Docker", "AWS", "Git"] },
-    { "group": "Databases", "items": ["PostgreSQL", "MySQL", "MongoDB"] },
-    { "group": "AI tools", "items": ["Claude Code", "Microsoft Copilot"] }
+    { "group": "Automation", "items": ["TypeScript", "JavaScript", "Playwright", "Cypress", "Cucumber", "Pact", "Postman", "Bruno", "k6"] },
+    { "group": "Testing", "items": ["E2E", "API", "Contract", "Component", "Accessibility", "Visual", "Regression", "Exploratory"] },
+    { "group": "Platforms", "items": ["Node.js", "GitLab", "Azure DevOps", "Docker", "AWS", "PostgreSQL", "MySQL", "MongoDB"] },
+    { "group": "Practices", "items": ["Mentoring", "Test planning", "AI-assisted QA with Claude Code and Copilot"] }
   ],
   "education": {
     "school": "Taras Shevchenko National University of Kyiv",
-    "degree": "Bachelor's degree in Informatics",
+    "degree": "Bachelor's in Informatics",
     "dates": "09/2012 – 07/2016"
   },
   "languages": [
