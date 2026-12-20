@@ -4,11 +4,13 @@
   "location": "Kyiv, Ukraine",
   "email": "ivprotsyk@gmail.com",
   "linkedin": "https://www.linkedin.com/in/ivanprotsyk/",
-  "summary": "I build and maintain test automation frameworks in TypeScript, from end-to-end and contract tests to the pipelines that run them.",
-  "years": "10 years in QA, 8 in automation",
+  "github": "https://github.com/ivanprotsyk",
+  "repo": "https://github.com/ivanprotsyk/ivanprotsyk.github.io",
+  "summary": "I build and maintain test automation in TypeScript, from E2E and contract tests to CI/CD pipelines.",
+  "years": "10 years in QA, 8 in automation, 5 with TypeScript, 3.5 with Playwright",
   "results": [
     "Cut release testing at Valtech from 2 days to a few hours with a 120+ scenario suite.",
-    "Keep suites of up to 600 E2E tests fast and stable, at a consistent 95%+ pass rate.",
+    "Keep suites of up to 600 E2E tests fast and stable: 95%+ pass rate, only 1–2% flaky.",
     "Established contract testing and built reusable Playwright and Cypress utilities."
   ],
   "experience": [
@@ -18,11 +20,11 @@
       "start": "02/2023",
       "end": "Present",
       "bullets": [
-        "Own the test automation framework for several retail platforms and an order entry system.",
-        "Automate E2E, contract, UI component and accessibility testing within the CI/CD pipeline.",
-        "Share knowledge with manual testers and drive AI adoption in the team's QA work."
+        "Develop and maintain TypeScript frameworks for retail and order entry systems: Playwright with Cucumber, Cypress with Cucumber, and Cypress for E2E and UI component tests.",
+        "Use Playwright Page Objects, hooks, API-based setup and Allure, for up to 5 QA teams.",
+        "Create Claude Code and Copilot agents and skills that generate and debug E2E tests, track coverage and build traceability matrices; use AI in code reviews and reporting."
       ],
-      "tools": ["TypeScript", "JavaScript", "Playwright", "Cypress", "Cucumber", "Pact", "Postman", "AWS", "GitLab", "Azure DevOps", "Docker"]
+      "tools": ["TypeScript", "Playwright", "Cypress", "Cucumber", "Pact", "Allure", "GitLab", "Azure DevOps"]
     },
     {
       "company": "Dev.Pro",
@@ -30,10 +32,10 @@
       "start": "12/2020",
       "end": "11/2022",
       "bullets": [
-        "Helped build and maintain the E2E and API framework for Inveniam.io, a blockchain platform.",
-        "Built supporting tools and integrated E2E regression suites into the CI/CD pipeline."
+        "Co-developed a Playwright and Jest E2E/API framework for blockchain platform Inveniam.io.",
+        "Worked in a team of 3 senior engineers serving 5 QA teams; added regression to CI/CD."
       ],
-      "tools": ["TypeScript", "Playwright", "Jest", "Mocha", "k6", "Postman", "AWS", "TeamCity", "PostgreSQL"]
+      "tools": ["TypeScript", "Playwright", "Jest", "Allure", "k6", "Postman", "AWS", "TeamCity", "PostgreSQL"]
     },
     {
       "company": "Military service",
@@ -67,8 +69,7 @@
   "skills": [
     { "group": "Automation", "items": ["TypeScript", "JavaScript", "Playwright", "Cypress", "Cucumber", "Pact", "Postman", "Bruno", "k6"] },
     { "group": "Testing", "items": ["E2E", "API", "Contract", "Component", "Accessibility", "Visual", "Regression", "Exploratory"] },
-    { "group": "Platforms", "items": ["Node.js", "GitLab", "Azure DevOps", "Docker", "AWS", "PostgreSQL", "MySQL", "MongoDB"] },
-    { "group": "Practices", "items": ["Mentoring", "Test planning", "AI-assisted QA with Claude Code and Copilot"] }
+    { "group": "Platforms", "items": ["Node.js", "GitLab", "Azure DevOps", "Docker", "AWS", "PostgreSQL", "MySQL", "MongoDB"] }
   ],
   "education": {
     "school": "Taras Shevchenko National University of Kyiv",

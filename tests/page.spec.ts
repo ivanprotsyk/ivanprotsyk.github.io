@@ -1,44 +1,64 @@
-import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
-import cv from '../src/data/cv.json' with { type: 'json' };
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+import cv from "../src/data/cv.json" with { type: "json" };
 
 test.beforeEach(async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('./');
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
 });
 
-test('shows name, role and both downloads without scrolling', async ({ page }) => {
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(cv.name);
+test("shows name, role and both downloads without scrolling", async ({ page }) => {
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(cv.name);
   await expect(page.getByText(cv.role).first()).toBeInViewport();
-  await expect(page.getByRole('link', { name: 'Download PDF' }).first()).toBeInViewport();
-  await expect(page.getByRole('link', { name: 'Download DOCX' }).first()).toBeInViewport();
+  await expect(page.getByRole("link", { name: "Download PDF" }).first()).toBeInViewport();
+  await expect(page.getByRole("link", { name: "Download DOCX" }).first()).toBeInViewport();
 });
 
-for (const format of ['PDF', 'DOCX']) {
+for (const format of ["PDF", "DOCX"]) {
   test(`downloads the ${format}`, async ({ page }) => {
-    const download = page.waitForEvent('download');
-    await page.getByRole('link', { name: `Download ${format}` }).first().click();
-    expect((await download).suggestedFilename()).toBe(`Ivan_Protsyk_Senior_QA_Automation.${format.toLowerCase()}`);
+    const download = page.waitForEvent("download");
+    await page
+      .getByRole("link", { name: `Download ${format}` })
+      .first()
+      .click();
+    expect((await download).suggestedFilename()).toBe(
+      `Ivan_Protsyk_Senior_QA_Automation.${format.toLowerCase()}`,
+    );
   });
 }
 
-test('keeps the numbers in key results, without repeating them', async ({ page }) => {
-  const results = page.getByRole('region', { name: 'Key results' });
+test("keeps the numbers in key results, without repeating them", async ({ page }) => {
+  const results = page.getByRole("region", { name: "Key results" });
   for (const result of cv.results) await expect(results.getByText(result)).toBeVisible();
-  await expect(page.getByRole('region', { name: 'Experience' })).not.toContainText(/2 days|120\+|600|95%/);
+  await expect(page.getByRole("region", { name: "Experience" })).not.toContainText(
+    /2 days|120\+|600|95%/,
+  );
 });
 
-test('links to email and LinkedIn', async ({ page }) => {
-  await expect(page.getByRole('link', { name: cv.email })).toHaveAttribute('href', `mailto:${cv.email}`);
-  await expect(page.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', cv.linkedin);
+test("links to email, LinkedIn and GitHub", async ({ page }) => {
+  await expect(page.getByRole("link", { name: cv.email })).toHaveAttribute(
+    "href",
+    `mailto:${cv.email}`,
+  );
+  await expect(page.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", cv.linkedin);
+  await expect(page.getByRole("link", { name: "GitHub", exact: true })).toHaveAttribute(
+    "href",
+    cv.github,
+  );
+  await expect(page.getByRole("link", { name: "Code and tests on GitHub" })).toHaveAttribute(
+    "href",
+    cv.repo,
+  );
 });
 
-test('has no horizontal scrolling', async ({ page }) => {
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+test("has no horizontal scrolling", async ({ page }) => {
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
   expect(overflow).toBeLessThanOrEqual(0);
 });
 
-for (const colorScheme of ['light', 'dark'] as const) {
+for (const colorScheme of ["light", "dark"] as const) {
   test(`has no accessibility violations in ${colorScheme} mode`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
     const { violations } = await new AxeBuilder({ page }).analyze();

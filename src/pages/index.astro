@@ -11,7 +11,7 @@ const title = `${cv.name}, ${cv.role}`;
 const abs = (p: string) => new URL(base + p, Astro.site).href;
 const person = {
   '@context': 'https://schema.org', '@type': 'Person', name: cv.name, jobTitle: cv.role,
-  email: `mailto:${cv.email}`, sameAs: [cv.linkedin], url: abs(''),
+  email: `mailto:${cv.email}`, sameAs: [cv.linkedin, cv.github], url: abs(''),
 };
 ---
 <!doctype html>
@@ -44,6 +44,7 @@ const person = {
           <div class="downloads">
             <a class="btn primary" href={base + FILES.pdf} download>Download PDF</a>
             <a class="btn" href={base + FILES.docx} download>Download DOCX</a>
+            <a class="code" href={cv.repo}>Code and tests on GitHub</a>
           </div>
         </div>
       </header>
@@ -101,7 +102,7 @@ const person = {
 
       <footer>
         <h2>Contact</h2>
-        <p class="contact"><a href={`mailto:${cv.email}`}>{cv.email}</a> <a href={cv.linkedin}>LinkedIn</a></p>
+        <p class="contact"><a href={`mailto:${cv.email}`}>{cv.email}</a> <a href={cv.linkedin}>LinkedIn</a> <a href={cv.github}>GitHub</a></p>
         <div class="downloads">
           <a class="btn" href={base + FILES.pdf} download>Download PDF</a>
           <a class="btn" href={base + FILES.docx} download>Download DOCX</a>
