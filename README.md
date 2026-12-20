@@ -31,7 +31,7 @@ npm install
 npx playwright install chromium
 npm run dev       # live page (the downloads only exist after a build)
 npm run build     # page, PDF, DOCX and preview image in dist/
-npm test          # 22 Playwright tests
+npm test          # Playwright tests
 npm run report    # adds the test report to dist/
 npm run preview   # serves dist/ at http://localhost:4321
 ```

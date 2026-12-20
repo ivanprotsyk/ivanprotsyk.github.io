@@ -33,8 +33,16 @@ const person = {
     <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
     <script is:inline>
       // Applies a saved choice before the page is drawn, so it doesn't flash.
+      // The key is 'cv-theme' because the test report on this domain already uses 'theme'
+      // with different values. An earlier version of this page wrote 'dark' or 'light' there,
+      // which broke the report, so that value is moved over and removed.
       try {
-        const saved = localStorage.getItem('theme');
+        const old = localStorage.getItem('theme');
+        if (old === 'light' || old === 'dark') {
+          localStorage.setItem('cv-theme', old);
+          localStorage.removeItem('theme');
+        }
+        const saved = localStorage.getItem('cv-theme');
         if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
       } catch {}
     </script>
@@ -133,7 +141,7 @@ const person = {
       };
       button.addEventListener('click', () => {
         root.dataset.theme = opposite();
-        try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+        try { localStorage.setItem('cv-theme', root.dataset.theme); } catch {}
         update();
       });
       device.addEventListener('change', update);

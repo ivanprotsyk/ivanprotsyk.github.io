@@ -79,3 +79,24 @@ test("switches between light and dark mode and remembers the choice", async ({ p
   await page.getByRole("button", { name: "Switch to light mode" }).click();
   expect(await background()).toBe(light);
 });
+
+test("keeps the 'theme' storage key free for the test report", async ({ page }) => {
+  // The Playwright report on the same domain stores 'dark-mode', 'light-mode' or 'system' under 'theme'.
+  await page.getByRole("button", { name: "Switch to dark mode" }).click();
+  const stored = await page.evaluate(() => ({
+    theme: localStorage.getItem("theme"),
+    own: localStorage.getItem("cv-theme"),
+  }));
+  expect(stored).toEqual({ theme: null, own: "dark" });
+});
+
+test("moves a choice saved by an earlier version out of the report's key", async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem("theme", "dark"));
+  await page.reload();
+  const stored = await page.evaluate(() => ({
+    theme: localStorage.getItem("theme"),
+    own: localStorage.getItem("cv-theme"),
+  }));
+  expect(stored).toEqual({ theme: null, own: "dark" });
+  await expect(page.getByRole("button", { name: "Switch to light mode" })).toBeVisible();
+});
