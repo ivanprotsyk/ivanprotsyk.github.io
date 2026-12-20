@@ -3,7 +3,7 @@
     "collect": {
       "startServerCommand": "npm run preview",
       "startServerReadyPattern": "localhost",
-      "numberOfRuns": 1
+      "numberOfRuns": 5
     },
     "assert": {
       "assertions": {
